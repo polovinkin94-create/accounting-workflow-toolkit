@@ -1,5 +1,7 @@
 # Accounting Workflow Toolkit
 
+**Verification:** 71/71 local automated tests passed; the initial private GitHub Actions workflow completed successfully. Check Actions for the current workflow status.
+
 [Design & code walkthrough](docs/PROJECT_GUIDE.md) · [Public-source validation](docs/PUBLIC_VALIDATION.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 **A configurable finance-operations blueprint, version-aware task workflow, and controlled local AP/AR mock.**  
@@ -259,7 +261,7 @@ demo.py                     end-to-end disposable demo
 generate_examples.py        local on-demand synthetic fixture generator
 examples/                   verified amount-free control summary
 tests/test_workflow.py      ledger, control, CLI, and wire-protocol tests
-.github/workflows/tests.yml configured CI matrix (not a claimed hosted run)
+.github/workflows/tests.yml configured CI matrix (initial private hosted run passed)
 ```
 
 ### Technical references

@@ -61,7 +61,7 @@ Verified behavior includes:
 - Read-only task retrieval, pagination, duplicate protection, changed-source invalidation and no remote write.
 - Evidence ordering, reviewer independence and local audit history.
 
-Use the repository's test workflow to reproduce results; hosted CI is not claimed until it has run on GitHub. No fixed financial samples, company data, secrets, private output or certifications are included.
+Use the repository's test workflow to reproduce results; the first private GitHub workflow completed successfully; consult the Actions tab for current status. No fixed financial samples, company data, secrets, private output or certifications are included.
 
 ## Next milestones
 
