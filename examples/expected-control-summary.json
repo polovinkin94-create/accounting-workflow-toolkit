@@ -1,0 +1,32 @@
+{
+  "mode": "mock_only",
+  "pre_approval_post_blocked": true,
+  "retry_prevented_duplicate": true,
+  "documents": [
+    {
+      "source_id": "AP-0012",
+      "state": "posted"
+    },
+    {
+      "source_id": "AR-0007",
+      "state": "posted"
+    }
+  ],
+  "journal": [
+    {
+      "source_id": "AP-0012",
+      "debit_account": "Expense",
+      "credit_account": "Accounts Payable",
+      "balanced": true
+    },
+    {
+      "source_id": "AR-0007",
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Revenue",
+      "balanced": true
+    }
+  ],
+  "control_totals_balanced": true,
+  "document_totals_reconcile": true,
+  "audit_event_count": 6
+}

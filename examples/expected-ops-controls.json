@@ -1,0 +1,47 @@
+{
+  "mode": "synthetic_local_checklists",
+  "policy_effective_date_rollover": {
+    "earlier": "v1",
+    "later": "v2"
+  },
+  "tasks": [
+    {
+      "example": "demo-ap",
+      "state": "complete",
+      "workflow": "ap-review",
+      "policy": "ap-source-review",
+      "policy_version": "v1",
+      "reference_count": 2,
+      "software_version": "snapshot-2026-12-27",
+      "steps_completed": 3
+    },
+    {
+      "example": "demo-ar",
+      "state": "complete",
+      "workflow": "ar-review",
+      "policy": "ar-source-review",
+      "policy_version": "v1",
+      "reference_count": 3,
+      "software_version": "snapshot-2026-12-27",
+      "steps_completed": 3
+    },
+    {
+      "example": "demo-close",
+      "state": "complete",
+      "workflow": "close-review",
+      "policy": "close-source-review",
+      "policy_version": "v1",
+      "reference_count": 2,
+      "software_version": "v3",
+      "steps_completed": 3
+    },
+    {
+      "example": "demo-ambiguous",
+      "state": "blocked",
+      "exception": "workflow assignment is ambiguous"
+    }
+  ],
+  "audit_event_count": 23,
+  "real_accounting_posted": false,
+  "google_account_accessed": false
+}

@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "organization": "Fictional Finance Operations",
+  "actors": {
+    "demo-maker": [
+      "preparer"
+    ],
+    "demo-reviewer": [
+      "reviewer"
+    ],
+    "demo-operator": [
+      "operator"
+    ]
+  },
+  "policies": [
+    {
+      "id": "ap-source-review",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "AP supplier and source evidence review",
+      "document_uri": "https://example.invalid/policies/ap-source-review-v1",
+      "controls": [
+        "Match supplier evidence and authorized account classification before processing.",
+        "Retain the original source and supporting evidence.",
+        "Separate preparation and review.",
+        "Do not infer authorization from a completed task."
+      ]
+    },
+    {
+      "id": "ap-source-review",
+      "version": "v2",
+      "status": "approved",
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-12-20",
+      "reviewed_by": "demo-reviewer",
+      "title": "AP supplier and source evidence review and exception record",
+      "document_uri": "https://example.invalid/policies/ap-source-review-v2",
+      "controls": [
+        "Match supplier evidence and authorized account classification before processing.",
+        "Retain the original source and supporting evidence.",
+        "Separate preparation and review.",
+        "Document exceptions and verify evidence before completion."
+      ]
+    },
+    {
+      "id": "ar-source-review",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "AR contract and billing evidence review",
+      "document_uri": "https://example.invalid/policies/ar-source-review-v1",
+      "controls": [
+        "Match service period, customer contract and source billing record.",
+        "Keep disputed billing segregated for review.",
+        "Retain independent reviewer evidence."
+      ]
+    },
+    {
+      "id": "close-source-review",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Period-end reconciliation and exception review",
+      "document_uri": "https://example.invalid/policies/close-source-review-v1",
+      "controls": [
+        "Tie period-end balances and source evidence.",
+        "Keep missing records and unresolved exceptions visible.",
+        "Document adjustments separately from approval."
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "ap-review",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Accounts payable document review",
+      "category": "AP",
+      "title_matches": [
+        "vendor bill",
+        "payables"
+      ],
+      "policy_id": "ap-source-review",
+      "reference_ids": [
+        "irs-recordkeeping",
+        "provider-bill-help"
+      ],
+      "software_id": "qbo-us-reference",
+      "required_software_version": "snapshot-2026-12-27",
+      "steps": [
+        {
+          "id": "source",
+          "title": "Locate original vendor evidence"
+        },
+        {
+          "id": "validate",
+          "title": "Validate date, supplier and classification"
+        },
+        {
+          "id": "check",
+          "title": "Record independent review result"
+        }
+      ]
+    },
+    {
+      "id": "ar-review",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Accounts receivable document review",
+      "category": "AR",
+      "title_matches": [
+        "customer invoice",
+        "receivables"
+      ],
+      "policy_id": "ar-source-review",
+      "reference_ids": [
+        "irs-recordkeeping",
+        "revenue-overview",
+        "provider-invoice-help"
+      ],
+      "software_id": "qbo-us-reference",
+      "required_software_version": "snapshot-2026-12-27",
+      "steps": [
+        {
+          "id": "source",
+          "title": "Locate original customer evidence"
+        },
+        {
+          "id": "validate",
+          "title": "Validate date, customer and classification"
+        },
+        {
+          "id": "check",
+          "title": "Record independent review result"
+        }
+      ]
+    },
+    {
+      "id": "close-review",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Period-end documentation review",
+      "category": "CLOSE",
+      "title_matches": [
+        "month-end close",
+        "period-end review"
+      ],
+      "policy_id": "close-source-review",
+      "reference_ids": [
+        "irs-recordkeeping",
+        "revenue-overview"
+      ],
+      "software_id": "local-mock",
+      "required_software_version": "v3",
+      "steps": [
+        {
+          "id": "source",
+          "title": "Locate period-end supporting records"
+        },
+        {
+          "id": "validate",
+          "title": "Confirm scope and reconcile evidence"
+        },
+        {
+          "id": "check",
+          "title": "Document review and unresolved exceptions"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "irs-recordkeeping",
+      "version": "demo-snapshot-v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "IRS Publication 583, recordkeeping overview",
+      "kind": "irs",
+      "source_url": "https://www.irs.gov/publications/p583",
+      "source_edition": "12/2024 publication; verify latest before reliance",
+      "note": "Evidence index only; no legal or tax conclusion."
+    },
+    {
+      "id": "revenue-overview",
+      "version": "demo-snapshot-v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "FASB revenue recognition project overview",
+      "kind": "accounting",
+      "source_url": "https://fasb.org/projects/recently-completed-projects/revenue-recognition-summary",
+      "source_edition": "General project overview; confirm applicable guidance independently",
+      "note": "Reference for reviewer research, not an authoritative recognition determination."
+    },
+    {
+      "id": "provider-bill-help",
+      "version": "demo-snapshot-v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "QuickBooks Online US data import FAQ",
+      "kind": "saas",
+      "source_url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/import-export-data-files/common-questions-importing-data-quickbooks-online/L4OYJRFdj_US_en_US",
+      "source_edition": "Public guide; region, tier and current UI must be checked",
+      "note": "Illustrative SaaS reference, not proof of import or live integration."
+    },
+    {
+      "id": "provider-invoice-help",
+      "version": "demo-snapshot-v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "QuickBooks Online help: invoice import",
+      "kind": "saas",
+      "source_url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/import-export-data-files/import-multiple-invoices/L7E9Xrd8l_US_en_US",
+      "source_edition": "Public guide; current import and sales-tax limitations require review",
+      "note": "Illustrative SaaS reference, not proof of import or live integration."
+    }
+  ],
+  "software": [
+    {
+      "id": "local-mock",
+      "version": "v3",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Accounting Workflow Toolkit mock preset",
+      "product": "Local Python/SQLite",
+      "environment": "fictional-sandbox",
+      "version_source": "This repository v3 blueprint",
+      "execution_mode": "mock_only",
+      "reference": "README.md"
+    },
+    {
+      "id": "qbo-us-reference",
+      "version": "snapshot-2026-12-27",
+      "status": "approved",
+      "effective_from": "2026-12-27",
+      "effective_to": null,
+      "reviewed_on": "2026-12-27",
+      "reviewed_by": "demo-reviewer",
+      "title": "QuickBooks Online US reference preset (mock only)",
+      "product": "QuickBooks Online US",
+      "environment": "documentation-only; mock local checklist",
+      "version_source": "Fictional registry review snapshot 2026-12-27; not a product release number",
+      "execution_mode": "mock_only",
+      "reference": "https://quickbooks.intuit.com/learn-support/en-us/help-article/import-export-data-files/common-questions-importing-data-quickbooks-online/L4OYJRFdj_US_en_US"
+    }
+  ],
+  "authorizations": [
+    {
+      "id": "review-ap-ar-close",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Independent review",
+      "role": "reviewer",
+      "actions": [
+        "review"
+      ],
+      "workflow_ids": [
+        "ap-review",
+        "ar-review",
+        "close-review"
+      ]
+    },
+    {
+      "id": "execute-ap-ar-close",
+      "version": "v1",
+      "status": "approved",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "reviewed_on": "2026-01-01",
+      "reviewed_by": "demo-reviewer",
+      "title": "Document checklist evidence",
+      "role": "operator",
+      "actions": [
+        "step",
+        "complete"
+      ],
+      "workflow_ids": [
+        "ap-review",
+        "ar-review",
+        "close-review"
+      ]
+    }
+  ],
+  "google_tasks": {
+    "enabled": false,
+    "account_alias": "example-account",
+    "allowed_list_ids": [],
+    "max_pages_per_list": 200,
+    "include_assigned": false
+  }
+}

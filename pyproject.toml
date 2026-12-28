@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accounting-workflow-toolkit"
+version = "3.1.0"
+description = "Local, review-gated finance operations and synthetic AP/AR controls"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+google = ["google-auth-oauthlib==1.6.0"]
+
+[project.scripts]
+finance-ops = "accounting_workflow_toolkit.finance_ops:main"
+finance-ops-demo = "accounting_workflow_toolkit.ops_demo:main"
+accounting-workflow = "accounting_workflow_toolkit.workflow:main"
+accounting-workflow-demo = "accounting_workflow_toolkit.demo:main"
+accounting-workflow-mcp = "accounting_workflow_toolkit.mcp_server:main"
+finance-ops-google = "accounting_workflow_toolkit.google_oauth_sync:main"
+accounting-workflow-generate = "accounting_workflow_toolkit.generate_examples:main"
+
+[tool.setuptools]
+packages = ["accounting_workflow_toolkit"]
+package-dir = {accounting_workflow_toolkit = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+accounting_workflow_toolkit = ["config/finance_ops.example.json", "examples/expected-ops-controls.json", "examples/expected-control-summary.json"]
